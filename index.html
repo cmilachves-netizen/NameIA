@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Marcas Avanzado Pro</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #f3f4f6;
+        }
+
+        .box {
+            background: #111827;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #374151;
+        }
+
+        h2 {
+            text-align: center;
+            color: #34d399;
+            margin-top: 0;
+            font-size: 28px;
+            letter-spacing: -0.5px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 18px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            border: 2px solid #374151;
+            border-radius: 12px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: #1f2937;
+            color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:focus, input:focus {
+            border-color: #6366f1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-principal {
+            flex: 2;
+            padding: 16px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-principal:hover {
+            background: #059669;
+        }
+
+        .btn-principal:active, .btn-cambiar:active {
+            transform: scale(0.98);
+        }
+
+        .btn-cambiar {
+            flex: 1;
+            padding: 16px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: none;
+        }
+
+        .btn-cambiar:hover {
+            background: #4f46e5;
+        }
+
+        .resultados-box {
+            margin-top: 28px;
+            padding: 22px;
+            background: #1f2937;
+            border-radius: 14px;
+            border-left: 6px solid #34d399;
+            display: none;
+        }
+
+        .resultados-box h3 {
+            margin-top: 0;
+            color: #f3f4f6;
+            font-size: 18px;
+        }
+
+        .lista {
+            padding-left: 20px;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media(min-width: 480px) {
+            .lista {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .lista li {
+            font-size: 16px;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 0.5px;
+            list-style-type: decimal;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>🚀 Creador de Nombres Pro</h2>
+        
+        <label for="campoNegocio">¿De qué es tu negocio o producto? (Escríbelo libremente):</label>
+        <input type="text" id="campoNegocio" placeholder="Ej: hamburguesería, joyería, florería, app de música...">
+
+        <label for="campoEstilo">Estilo de la Marca (10 Opciones):</label>
+        <select id="campoEstilo">
+            <option value="moderno">Moderno y Tecnológico</option>
+            <option value="juvenil">Juvenil y Fresco (Aesthetic)</option>
+            <option value="elegante">Elegante y Premium</option>
+            <option value="vintage">Vintage y Tradicional</option>
+            <option value="minimalista">Minimalista y Simple</option>
+            <option value="exotico">Exótico y Tropical</option>
+            <option value="futurista">Futurista y Sci-Fi</option>
+            <option value="urbano">Urbano y Streetwear</option>
+            <option value="rustico">Rústico y Artesanal</option>
+            <option value="creativo">Creativo y Libre</option>
+        </select>
+
+        <label for="campoIdioma">Idioma de la Marca:</label>
+        <select id="campoIdioma">
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+            <option value="fr">Francés</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Portugués</option>
+        </select>
+
+        <label for="campoClave">Palabra clave opcional:</label>
+        <input type="text" id="campoClave" placeholder="Ej: Alfa, Lux, Neon...">
+
+        <div class="btn-group">
+            <button class="btn-principal" onclick="ejecutarGenerador()">¡Generar 15 Ideas!</button>
+            <button class="btn-cambiar" id="botonVariar" onclick="ejecutarGenerador()">🔄 Más Opciones</button>
+        </div>
+
+        <div class="resultados-box" id="bloqueResultado">
+            <h3>✨ Opciones de marca únicas generadas:</h3>
+            <ul class="lista" id="listaNombres"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Diccionario de Modificadores por Idioma -> Estilo (Ultra expandido para evitar repeticiones)
+        const modificadoresEstilo = {
+            es: {
+                moderno: ["Lab", "Pro", "Hub", "Neo", "Flux", "Core", "Delta", "Focus", "Matrix", "Helix", "Vertex", "Link", "Sync", "Grid", "Axis", "Node"],
+                juvenil: ["Vibe", "Pop", "Flow", "Club", "Crew", "Buzz", "Wave", "Hype", "Mash", "Spark", "Glow", "Drop", "Chill", "Blink", "Flip", "Fuse"],
+                elegante: ["Elite", "Premium", "Luxury", "Atelier", "Prestige", "Studio", "Velvet", "Silk", "Aura", "D\'Or", "Palacio", "Real", "Real", "Sublime", "Ivory", "Crown"],
+                vintage: ["Antaño", "Tradición", "Raíces", "Origen", "Legado", "Época", "Crónica", "Cultura", "Finca", "Viejo", "Central", "Nostalgia", "Artesano", "Cosecha", "Gremio", "Fábrica"],
+                minimalista: ["Puro", "Base", "Uno", "Concepto", "Plano", "Zero", "Mera", "Zeta", "Solo", "Eje", "Breve", "Elemento", "Línea", "Punto", "Forma", "Claro"],
+                exotico: ["Zafiro", "Selva", "Oasis", "Paradiso", "Luna", "Trópico", "Arena", "Sol", "Ámbar", "Brisa", "Costa", "Fuego", "Caribe", "Indigo", "Jaguar", "Mantra"],
+                futurista: ["Cyber", "Quantum", "Nexus", "Aero", "Hyper", "Vortex", "Orbital", "Vector", "Alpha", "Zenith", "Sonic", "Nova", "Plasma", "Cosmos", "Stellar", "Astral"],
+                urbano: ["Street", "Block", "District", "Garage", "Under", "Rude", "Metro", "Riot", "Asfalto", "Capsule", "Concrete", "Hustle", "Hood", "Vandal", "Alley", "Raw"],
+                rustico: ["Finca", "Barro", "Leña", "Tierra", "Roble", "Piedra", "Monte", "Granja", "Trigo", "Silvestre", "Senda", "Madero", "Campestre", "Prado", "Raíz", "Nativo"],
+                creativo: ["Estudio", "Taller", "Mente", "Idea", "Prisma", "Diseño", "Invento", "Musa", "Canvas", "Faktor", "Origen", "Lienzo", "Utopía", "Caos", "Alquimia", "Chispa"]
+            },
+            en: {
+                moderno: ["Tech", "Hub", "Lab", "Pro", "NextGen", "Nova", "Neo", "Sync", "Core", "Grid", "Vertex", "Axis", "Node", "Network", "Flux", "Link"],
+                juvenil: ["Vibe", "Pop", "Crew", "Studio", "Buzz", "Hype", "Drop", "Wave", "Flow", "Chill", "Blink", "Flip", "Fuse", "Mix", "Dash", "Plug"],
+                elegante: ["Premium", "Elite", "Aura", "Luxury", "Gold", "Summit", "Apex", "Velvet", "Prestige", "Sovereign", "Crown", "Ivory", "Grand", "Silk", "Noble", "Manor"],
+                vintage: ["Classic", "Heritage", "Old School", "Roots", "Vintage", "Native", "Craft", "Legacy", "Foundry", "Archive", "Antique", "Guild", "Mill", "Barn", "Timber", "Stone"],
+                minimalista: ["Pure", "Base", "Core", "Concept", "Studio", "Mono", "Zero", "Bare", "Form", "Item", "Element", "Plain", "Void", "Line", "Dot", "One"],
+                exotico: ["Safari", "Oasis", "Tropic", "Breeze", "Amazonia", "Eclipse", "Wild", "Sahara", "Jungle", "Bloom", "Eden", "Zen", "Island", "Palms", "Saffron", "Lagoon"],
+                futurista: ["Cyber", "Quantum", "Nexus", "Alpha", "Apex", "Orbit", "Synth", "Prism", "Cosmo", "Stellar", "Helix", "Gravity", "Warp", "Aero", "Laser", "Vector"],
+                urbano: ["Street", "Block", "District", "Raw", "Hustle", "Hood", "Vandal", "Alley", "Concrete", "Subway", "Native", "Culture", "Yard", "Brick", "Rooftop", "Grid"],
+                rustico: ["Timber", "Wood", "Stone", "Earth", "Oak", "Roots", "Farm", "Barn", "Wild", "Clay", "Mill", "Forest", "Creek", "Ridge", "Grove", "Forge"],
+                creativo: ["Studio", "Lab", "Concept", "Craft", "Mind", "Idea", "Prism", "Design", "Canvas", "Factor", "Spark", "Forge", "Theory", "Blank", "Maker", "Draft"]
+            },
+            fr: {
+                moderno: ["Lab", "Studio", "Cercle", "Nouveau", "Espace", "Futur", "Inno", "Structure", "Axe", "Prisme", "Vitesse", "Flux", "Core", "Hub", "Neo", "Pro"],
+                juvenil: ["Vibe", "Club", "Style", "Joie", "Fête", "Éclat", "Vague", "Mix", "Jeune", "Choc", "Sourire", "Boom", "Pop", "Crew", "Buzz", "Drop"],
+                elegante: ["La Crème", "Luxe", "Or", "Atelier", "Prestige", "Chic", "Élite", "Maison", "Palais", "Satin", "Velours", "Aura", "Grand", "Sublime", "Couronne", "Soie"],
+                vintage: ["Ancien", "Héritage", "Tradition", "Racines", "Rétro", "Histoire", "Origine", "Mémoire", "Époque", "Château", "Vieux", "Culture", "Chronique", "Legat", "Forge", "Moulin"],
+                minimalista: ["Pur", "Simple", "Unique", "Essence", "Base", "Ligne", "Concept", "Seul", "Forme", "Clair", "Zero", "Mono", "Point", "Un", "Element", "Axe"],
+                exotico: ["Oasis", "Soleil", "Tropique", "Exotique", "Riviera", "Île", "Bazar", "Lune", "Sable", "Escale", "Safari", "Indigo", "Breeze", "Jaguar", "Eldorado", "Lagune"],
+                futurista: ["Cyber", "Cosmos", "Horizon", "Galaxie", "Vortex", "Alpha", "Nova", "Étoile", "Comète", "Quantum", "Nexus", "Orbital", "Vector", "Stellar", "Aero", "Synth"],
+                urbano: ["Rue", "Quartier", "Béton", "Station", "Studio", "Asphalte", "Cité", "Bloc", "Métro", "Garage", "Under", "Brut", "Asphalte", "District", "Riot", "Pavé"],
+                rustico: ["Terre", "Bois", "Pierre", "Ferme", "Forêt", "Chêne", "Racine", "Campagne", "Sauvage", "Grange", "Moulin", "Argile", "Nature", "Source", "Sentier", "Verger"],
+                creativo: ["Atelier", "Concept", "Esprit", "Idée", "Prisme", "Design", "Canvas", "Muse", "Invention", "Pensée", "Alchimie", "Studio", "Chispa", "Création", "Projet", "Trame"]
+            },
+            it: {
+                moderno: ["Lab", "Studio", "Nuovo", "Spazio", "Veloce", "Mondo", "Genio", "Nesso", "Punto", "Idea", "Matrice", "Hub", "Pro", "Neo", "Flux", "Core"],
+                juvenil: ["Vibe", "Festa", "Mille", "Sole", "Onda", "Club", "Ritmo", "Giro", "Salto", "Misto", "Pop", "Crew", "Buzz", "Drop", "Flow", "Scatto"],
+                elegante: ["Oro", "Lusso", "Prestigio", "Bella", "Moda", "Elite", "Classico", "Casa", "Palazzo", "Velluto", "Seta", "Aura", "Supremo", "Nobile", "Corona", "Atelier"],
+                vintage: ["Antico", "Tradizione", "Radici", "Storia", "Epoca", "Nostalgia", "Origine", "Memoria", "Borgo", "Vecchio", "Cultura", "Cronaca", "Eredità", "Fabbrica", "Bottega", "Mulino"],
+                minimalista: ["Puro", "Essenza", "Base", "Solo", "Linea", "Vero", "Elemento", "Forma", "Piano", "Chiaro", "Zero", "Mono", "Punto", "Uno", "Singolo", "Tratto"],
+                exotico: ["Oasi", "Tropico", "Sabbia", "Paradiso", "Isola", "Luna", "Stella", "Avventura", "Vento", "Sole", "Zaffiro", "Safari", "Indigo", "Brezza", "Costa", "Giungla"],
+                futurista: ["Cyber", "Cosmo", "Orbita", "Genesi", "Nesso", "Futuro", "Alfa", "Galassia", "Prisma", "Quantum", "Nexus", "Vortice", "Vettore", "Stella", "Aero", "Sintesi"],
+                urbano: ["Strada", "Blocco", "Quartiere", "Centro", "Metrò", "Officina", "Città", "Piazza", "Asfalto", "Garage", "Muro", "Cemento", "Stazione", "Studio", "Distretto", "Riot"],
+                rustico: ["Terra", "Legno", "Pietra", "Fattoria", "Bosco", "Quercia", "Radice", "Campagna", "Selvaggio", "Casale", "Grano", "Mulino", "Argilla", "Natura", "Sorgente", "Sentiero"],
+                creativo: ["Studio", "Bottega", "Mente", "Idea", "Prisma", "Design", "Invenzione", "Musa", "Tela", "Fattore", "Pensiero", "Alchimia", "Creazione", "Progetto", "Origine", "Tratto"]
+            },
+            pt: {
+                moderno: ["Hub", "Lab", "Novo", "Espaço", "Inova", "Core", "Mundo", "Foco", "Ponto", "Matriz", "Fator", "Pro", "Neo", "Flux", "Delta", "Link"],
+                juvenil: ["Vibe", "Festa", "Galera", "Onda", "Mix", "Pop", "Bala", "Giro", "Ritmo", "Brilho", "Crew", "Buzz", "Drop", "Flow", "Clube", "Salto"],
+                elegante: ["Ouro", "Elite", "Luxo", "Aura", "Prestígio", "Ateliê", "Boutique", "Casa", "Palácio", "Veludo", "Seda", "Nobre", "Suave", "Raro", "Supremo", "Coroa"],
+                vintage: ["Antigo", "Tradição", "Raízes", "Velho", "Legado", "História", "Origem", "Memória", "Época", "Passado", "Cultura", "Crônica", "Fazenda", "Engenho", "Oficina", "Fábrica"],
+                minimalista: ["Puro", "Essência", "Base", "Conceito", "Linha", "Simples", "Solo", "Forma", "Plano", "Ponto", "Zero", "Mono", "Um", "Elemento", "Eixo", "Claro"],
+                exotico: ["Oásis", "Trópico", "Praia", "Sol", "Selva", "Paraíso", "Mar", "Lua", "Brisa", "Areia", "Zafira", "Safari", "Índigo", "Costa", "Bahia", "Jaguar"],
+                futurista: ["Cyber", "Cosmos", "Órbita", "Futuro", "Nexo", "Gênesis", "Alfa", "Galáxia", "Vórtice", "Quantum", "Nexus", "Vetor", "Estelar", "Aero", "Plasma", "Sintese"],
+                urbano: ["Rua", "Bloco", "Bairro", "Estúdio", "Garagem", "Asfalto", "Cidade", "Praça", "Metrô", "Distrito", "Concreto", "Muro", "Subúrbio", "Estação", "Riot", "Base"],
+                rustico: ["Terra", "Madeira", "Pedra", "Fazenda", "Floresta", "Carvalho", "Raiz", "Campo", "Selvagem", "Granja", "Trigo", "Moinho", "Argila", "Natureza", "Fonte", "Trilha"],
+                creativo: ["Estúdio", "Oficina", "Mente", "Idéia", "Prisma", "Design", "Invenção", "Musa", "Tela", "Fator", "Pensamento", "Alquimia", "Criação", "Projeto", "Origem", "Traço"]
+            }
+        };
+
+        // Función inteligente para traducir o adaptar el nombre del negocio ingresado por el usuario al idioma meta
+        function adaptarGiroAlIdioma(negocioInput, idioma) {
+            let n = negocioInput.toLowerCase().trim();
+            
+            // Traducciones dinámicas para los giros más comunes que la gente suele poner
+            const mapaTraducciones = {
+                cafe: { es: "Café", en: "Coffee", fr: "Café", it: "Caffè", pt: "Café" },
+                cafeteria: { es: "Café", en: "Brew", fr: "Café", it: "Caffè", pt: "Café" },
+                ropa: { es: "Moda", en: "Wear", fr: "Mode", it: "Moda", pt: "Moda" },
+                boutique: { es: "Estilo", en: "Boutique", fr: "Chic", it: "Moda", pt: "Estilo" },
+                zapateria: { es: "Calzado", en: "Shoes", fr: "Soulier", it: "Scarpa", pt: "Sapato" },
+                zapatos: { es: "Paso", en: "Step", fr: "Pas", it: "Passo", pt: "Passo" },
+                barberia: { es: "Barba", en: "Barber", fr: "Barbe", it: "Barba", pt: "Barba" },
+                bar: { es: "Bar", en: "Bar", fr: "Bar", it: "Bar", pt: "Bar" },
+                pasteleria: { es: "Dulce", en: "Sweet", fr: "Sucre", it: "Dolce", pt: "Doce" },
+                reposteria: { es: "Pastel", en: "Bake", fr: "Gâteau", it: "Torta", pt: "Bolo" },
+                veterinaria: { es: "Mascota", en: "Pet", fr: "Patte", it: "Zampa", pt: "Pata" },
+                joyeria: { es: "Gema", en: "Jewel", fr: "Bijou", it: "Gioia", pt: "Joia" },
+                hamburguesas: { es: "Burguer", en: "Burger", fr: "Burger", it: "Burger", pt: "Burguer" },
+                pizzeria: { es: "Pizza", en: "Pizza", fr: "Pizza", it: "Pizza", pt: "Pizza" },
+                floreria: { es: "Flora", en: "Bloom", fr: "Fleur", it: "Fiore", pt: "Flor" },
+                gimnasio: { es: "Fit", en: "Iron", fr: "Gym", it: "Ferro", pt: "Ferro" }
+            };
+
+            // Buscar si coincide con alguna conocida
+            for (let clave in mapaTraducciones) {
+                if (n.includes(clave)) {
+                    return mapaTraducciones[clave][idioma];
+                }
+            }
+
+            // Si el negocio es totalmente libre/genérico y no está en la lista, el motor procesa lingüísticamente la palabra
+            if (n.length > 4) {
+                let raiz = n.substring(0, n.length - 2); // Quita terminaciones comunes (ía, ería, o, a)
+                if (idioma === "en") return raiz + "ix";
+                if (idioma === "fr") return raiz + "eur";
+                if (idioma === "it") return raiz + "ini";
+                if (idioma === "pt") return raiz + "io";
+                return raiz.charAt(0).toUpperCase() + raiz.slice(1);
+            }
+            
+            return negocioInput;
+        }
+
+        function ejecutarGenerador() {
+            const negocioInput = document.getElementById('campoNegocio').value.trim();
+            const estiloSelect = document.getElementById('campoEstilo').value;
+            const idiomaSelect = document.getElementById('campoIdioma').value;
+            const claveText = document.getElementById('campoClave').value.trim();
+            
+            const listaUI = document.getElementById('listaNombres');
+            const bloqueUI = document.getElementById('bloqueResultado');
+            const botonVariarUI = document.getElementById('botonVariar');
+            
+            if (negocioInput === "") {
+                alert("Por favor, escribe de qué es tu negocio para poder darle relación al nombre.");
+                return;
+            }
+
+            listaUI.innerHTML = "";
+            
+            // Traducir e interpretar la esencia del negocio al idioma meta
+            const esenciaNegocio = adaptarGiroAlIdioma(negocioInput, idiomaSelect);
+            
+            // Jalar el banco de modificadores de estilo correspondiente
+            let poolModificadores = [...modificadoresEstilo[idiomaSelect][estiloSelect]];
+            
+            // Mezclar el pool de palabras al azar para asegurar variedad total en cada clic
+            poolModificadores.sort(() => 0.5 - Math.random());
+
+            let resultados = [];
+            
+            // Generar exactamente 15 nombres (rango intermedio entre 10 y 20)
+            for (let i = 0; i < 15; i++) {
+                // Si nos llegamos a quedar sin modificadores únicos, recargamos el pool
+                if (poolModificadores.length === 0) {
+                    poolModificadores = [...modificadoresEstilo[idiomaSelect][estiloSelect]];
+                    poolModificadores.sort(() => 0.5 - Math.random());
+                }
+
+                // Extraemos el modificador y lo eliminamos del pool con SPLICE para garantizar que JAMÁS se repita
+                let modUnico = poolModificadores.splice(0, 1)[0];
+                
+                let propuesta = "";
+
+                // Estructuras de ensamble lingüístico dinámico para que no suenen monótonos
+                if(i % 3 === 0) {
+                    propuesta = esenciaNegocio + " " + modUnico;
+                } else if (i % 3 === 1) {
+                    propuesta = modUnico + " " + esenciaNegocio;
+                } else {
+                    // Estructura compuesta con artículos fluidos del idioma correspondiente
+                    if (idiomaSelect === "es") propuesta = "Casa " + esenciaNegocio;
+                    else if (idiomaSelect === "en") propuesta = esenciaNegocio + " & Co.";
+                    else if (idiomaSelect === "fr") propuesta = "Maison " + esenciaNegocio;
+                    else if (idiomaSelect === "it") propuesta = "Studio " + esenciaNegocio;
+                    else if (idiomaSelect === "pt") propuesta = "Ateliê " + esenciaNegocio;
+                }
+
+                // Inyección orgánica de la palabra clave opcional si el usuario la puso
+                if (claveText !== "") {
+                    if (i % 2 === 0) {
+                        propuesta = claveText + " " + modUnico;
+                    } else {
+                        propuesta = esenciaNegocio + " " + claveText;
+                    }
+                }
+
+                propuesta = propuesta.replace(/\s+/g, ' ');
+
+                // Control estricto de duplicidad general
+                if (!resultados.includes(propuesta)) {
+                    resultados.push(propuesta);
+                } else {
+                    i--; // Reintentar ciclo si por pura casualidad matemática se repite la estructura
+                }
+            }
+
+            // Pintar los 15 nombres ultra variados en pantalla
+            resultados.forEach(function(marca) {
+                let elementoLista = document.createElement('li');
+                elementoLista.textContent = marca;
+                listaUI.appendChild(elementoLista);
+            });
+
+            bloqueUI.style.display = "block";
+            botonVariarUI.style.display = "inline-block";
+        }
+    </script>
+
+</body>
+</html>
